@@ -1,0 +1,29 @@
+Ein neuronales Netzwerk ist ein mathematisches Modell, das Informationen verarbeitet und Muster in Daten erkennen kann.
+
+Das Netzwerk besteht aus mehreren Schichten, die miteinander verbunden sind. Jede Schicht enthält eine bestimmte Anzahl künstlicher Neuronen.
+
+Ein Neuron erhält mehrere Eingabewerte. Jeder Eingabewert wird mit einem Gewicht multipliziert. Anschließend werden die Ergebnisse addiert und ein Bias wird hinzugefügt.
+
+Die Gewichte bestimmen, welchen Einfluss einzelne Eingabewerte auf das Ergebnis haben. Während des Trainings werden diese Gewichte schrittweise angepasst.
+
+Eine Aktivierungsfunktion verändert die Ausgabe eines Neurons. Dadurch kann das Netzwerk auch komplexere Zusammenhänge lernen, die eine einfache lineare Berechnung nicht darstellen kann.
+
+Beim maschinellen Lernen erhält ein Modell Trainingsdaten. Es berechnet Vorhersagen und vergleicht diese mit den erwarteten Ergebnissen.
+
+Der Unterschied zwischen einer Vorhersage und dem tatsächlichen Zielwert wird durch eine Loss-Funktion gemessen. Ein Optimierungsverfahren verwendet Gradienten, um die Gewichte des Netzwerks anzupassen.
+
+Ein Sprachmodell verarbeitet Text als Folge von Tokens. Ein Token kann ein Wort, ein Teil eines Wortes oder ein einzelnes Zeichen sein.
+
+Ein Tokenizer wandelt Text in numerische IDs um. Dadurch kann ein neuronales Netzwerk die Eingabe mathematisch verarbeiten.
+
+Eine Embedding-Schicht ordnet jeder Token-ID einen Vektor zu. Dieser Vektor besteht aus mehreren numerischen Werten und bildet eine gelernte Repräsentation des Tokens.
+
+Ein Sprachmodell versucht, das nächste Token einer Sequenz vorherzusagen. Dazu verarbeitet es die vorherigen Tokens und berechnet für jedes mögliche nächste Token einen Score.
+
+Die Softmax-Funktion wandelt diese Scores in Wahrscheinlichkeiten um. Die Wahrscheinlichkeiten aller möglichen Tokens ergeben zusammen eins.
+
+Während des Trainings vergleicht das Modell seine Vorhersage mit dem tatsächlichen nächsten Token. Durch wiederholte Anpassungen kann es statistische Muster der Sprache lernen.
+
+Ein größeres Modell besitzt häufig mehr Parameter. Parameter sind die trainierbaren Zahlenwerte eines neuronalen Netzwerks, insbesondere Gewichte und Biases.
+
+Die Qualität eines Sprachmodells hängt jedoch nicht nur von seiner Größe ab. Auch die Qualität und Vielfalt der Trainingsdaten, die Architektur und das Training spielen eine wichtige Rolle.
