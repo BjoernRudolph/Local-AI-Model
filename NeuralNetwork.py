@@ -31,6 +31,11 @@ class NeuralNetwork:
         print(np.shape(self.Weight2))
         print(np.shape(self.Bias2))
 
+    def Softmax(self):
+        exp_logits = np.exp(self.Logits - np.max(self.Logits, axis=1, keepdims=True))
+        self.Probabilities = exp_logits / np.sum(exp_logits, axis=1, keepdims=True)
+        print(np.shape(self.Probabilities))
+
 
 NeuralNetwork = NeuralNetwork()
 NeuralNetwork.InputLayer()
