@@ -36,6 +36,3 @@ class DataPipe:
 
 
 Pipeline = DataPipe()
-
-print("Training:", Pipeline.TrainData)
-print("Validation:", Pipeline.ValidationData)
