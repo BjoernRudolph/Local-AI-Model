@@ -12,8 +12,6 @@ class Tokenizer:
                 if word not in self.TokenToID:
                     self.TokenToID[word] = len(self.TokenToID)
                     self.IDToToken[self.TokenToID[word]] = word
-                    for index, Word in enumerate(self.TokenToID):
-                        print(index, Word)
 
     def Encode(self):
         self.EncodedData = []
@@ -36,6 +34,3 @@ Tokenizer = Tokenizer()
 Tokenizer.BuildVocabulary()
 Tokenizer.Encode()
 Tokenizer.Decode()
-
-print(Tokenizer.EncodedData)
-print(Tokenizer.DecodedData)
