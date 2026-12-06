@@ -12,24 +12,44 @@ class Embedding:
 
     def TrainingData(self):
         Context = 3
-        self.ContextWords = []
-        self.TargetWord = []
+        self.ContextTrainWords = []
+        self.TargetTrainWord = []
 
-        for line in Tokenizer.EncodedData:
+        for line in Tokenizer.EncodedTrainData:
             if len(line) > Context:
                 for i in range(len(line) - Context):
-                    self.ContextWords.append(line[i:i + Context])
-                    self.TargetWord.append(line[i + Context])
+                    self.ContextTrainWords.append(line[i:i + Context])
+                    self.TargetTrainWord.append(line[i + Context])
 
-    def GetEmbedding(self):
-        self.ContextWordsEmbedded = []
-        self.TargetWordsEmbedded = []
+    def GetTrainEmbedding(self):
+        self.ContextTrainWordsEmbedded = []
+        self.TargetTrainWordsEmbedded = []
 
-        for index in self.ContextWords:
-            self.ContextWordsEmbedded.append(self.EmbeddingMatrix[index])
+        for index in self.ContextTrainWords:
+            self.ContextTrainWordsEmbedded.append(self.EmbeddingMatrix[index])
+
+    def ValidationData(self):
+        Context = 3
+        self.ContextValidationWords = []
+        self.TargetValidationWord = []
+
+        for line in Tokenizer.EncodedValidationData:
+            if len(line) > Context:
+                for i in range(len(line) - Context):
+                    self.ContextValidationWords.append(line[i:i + Context])
+                    self.TargetValidationWord.append(line[i + Context])
+
+    def GetValidationEmbedding(self):
+        self.ContextValidationWordsEmbedded = []
+        self.TargetValidationWordEmbedded = []
+
+        for index in self.ContextValidationWords:
+            self.ContextValidationWordsEmbedded.append(self.EmbeddingMatrix[index])
 
 
 Embedding = Embedding()
 Embedding.CreateEmbeddingMatrix()
 Embedding.TrainingData()
-Embedding.GetEmbedding()
+Embedding.GetTrainEmbedding()
+Embedding.ValidationData()
+Embedding.GetValidationEmbedding()
