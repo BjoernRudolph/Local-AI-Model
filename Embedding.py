@@ -4,52 +4,40 @@ import numpy as np
 class Embedding:
 
     def __init__(self):
-        self.VocabSize = len(Tokenizer.TokenToID)
+        self.VocabSize = Tokenizer.VocabSize
         self.EmbeddingDim = 32
+        self.ContextSize = 3
 
     def CreateEmbeddingMatrix(self):
-        self.EmbeddingMatrix = np.random.randn(self.VocabSize, self.EmbeddingDim)
+        self.EmbeddingMatrix = np.random.randn(self.VocabSize, self.EmbeddingDim) * 0.02
 
     def TrainingData(self):
-        Context = 3
         self.ContextTrainWords = []
         self.TargetTrainWord = []
 
         for line in Tokenizer.EncodedTrainData:
-            if len(line) > Context:
-                for i in range(len(line) - Context):
-                    self.ContextTrainWords.append(line[i:i + Context])
-                    self.TargetTrainWord.append(line[i + Context])
+            if len(line) > self.ContextSize:
+                for i in range(len(line) - self.ContextSize):
+                    self.ContextTrainWords.append(line[i:i + self.ContextSize])
+                    self.TargetTrainWord.append(line[i + self.ContextSize])
 
-    def GetTrainEmbedding(self):
-        self.ContextTrainWordsEmbedded = []
-        self.TargetTrainWordsEmbedded = []
-
-        for index in self.ContextTrainWords:
-            self.ContextTrainWordsEmbedded.append(self.EmbeddingMatrix[index])
+        self.ContextTrainWords = np.asarray(self.ContextTrainWords)
+        self.TargetTrainWord = np.asarray(self.TargetTrainWord)
 
     def ValidationData(self):
-        Context = 3
         self.ContextValidationWords = []
         self.TargetValidationWord = []
 
         for line in Tokenizer.EncodedValidationData:
-            if len(line) > Context:
-                for i in range(len(line) - Context):
-                    self.ContextValidationWords.append(line[i:i + Context])
-                    self.TargetValidationWord.append(line[i + Context])
+            if len(line) > self.ContextSize:
+                for i in range(len(line) - self.ContextSize):
+                    self.ContextValidationWords.append(line[i:i + self.ContextSize])
+                    self.TargetValidationWord.append(line[i + self.ContextSize])
 
-    def GetValidationEmbedding(self):
-        self.ContextValidationWordsEmbedded = []
-        self.TargetValidationWordEmbedded = []
-
-        for index in self.ContextValidationWords:
-            self.ContextValidationWordsEmbedded.append(self.EmbeddingMatrix[index])
-
+        self.ContextValidationWords = np.asarray(self.ContextValidationWords)
+        self.TargetValidationWord = np.asarray(self.TargetValidationWord)
 
 Embedding = Embedding()
 Embedding.CreateEmbeddingMatrix()
 Embedding.TrainingData()
-Embedding.GetTrainEmbedding()
 Embedding.ValidationData()
-Embedding.GetValidationEmbedding()
